@@ -10,12 +10,23 @@ const DOWN = ['ArrowDown', 'PageDown', ' '], UP = ['ArrowUp', 'PageUp'];
 const BLOCKS = '[data-block], li, dl > div, details, form, div:has(> h3), h1, h2, h3, p, img, video, .btn';
 
 const bar = () => document.querySelector('header > nav').offsetHeight + (document.querySelector('header > nav ~ div[aria-hidden]')?.offsetHeight ?? 0);
-const box = (el) => { const b = el.getBoundingClientRect(); return { top: b.top + scrollY, bottom: b.bottom + scrollY }; };
+/** How far the reveal animation (motion.js) still holds this element below its real place. */
+const shift = (el) => { const r = el.closest('[data-reveal] > *'); return r ? new DOMMatrixReadOnly(getComputedStyle(r).transform).m42 : 0; };
+const box = (el) => { const b = el.getBoundingClientRect(), y = scrollY - shift(el); return { top: b.top + y, bottom: b.bottom + y }; };
 
 /** What must be read in a section, as blocks that are never cut in two. A picture with data-skip is only decoration. */
 function blocksOf(section) {
   const all = [...section.querySelectorAll(BLOCKS)].filter((el) => el.offsetHeight > 4 && !el.closest('[aria-hidden=true], [data-skip]') && !el.parentElement.closest(BLOCKS));
-  return all.map(box).sort((a, b) => a.top - b.top);
+  // a block taller than the screen (the game on a phone) is read part by part
+  const parts = all.flatMap((el) => (el.matches('[data-block]') && el.children.length > 1 && el.offsetHeight > innerHeight - bar() - AIR ? [...el.children] : [el]));
+  return parts.map(box).sort((a, b) => a.top - b.top);
+}
+
+/** The scroll position where this block starts the screen, without half of another block above or beside it. */
+function startOf(blocks, b, nav) {
+  const top = Math.min(b.top, ...blocks.filter((o) => o.top < b.top - 1 && o.bottom > b.top + 1).map((o) => o.top));
+  const above = Math.max(-Infinity, ...blocks.filter((o) => o.bottom <= top + 1).map((o) => o.bottom));
+  return top - nav - Math.max(0, Math.min(AIR, top - above - 4));
 }
 
 function stopsOf(section) {
@@ -35,10 +46,10 @@ function stopsOf(section) {
   for (let y = out[0], i = 0; i < 40; i++) {
     const cut = blocks.find((b) => b.bottom > y + vh); // the first block that is not all on the screen
     if (!cut) break;
-    let to = cut.top - nav - AIR;
+    let to = startOf(blocks, cut, nav);
     if (to < y + 40) to = Math.min(y + room * 0.75, cut.bottom + AIR - vh); // taller than the screen: read on
     // the last stop of a section: start it with a whole block as well
-    if (to > end) to = blocks.map((b) => b.top - nav - AIR).find((p) => p >= last + AIR - vh && p <= end + NEAR) ?? end;
+    if (to > end) to = blocks.map((b) => startOf(blocks, b, nav)).find((p) => p > y + NEAR && p >= last + AIR - vh && p <= end + NEAR) ?? end;
     y = Math.min(to, end);
     if (y <= out.at(-1) + NEAR) break;
     out.push(y);
@@ -51,17 +62,20 @@ const pages = () => document.querySelectorAll('main > section, [data-page], foot
 
 /** Adds a little space under long sections, so that their last stop can start with a whole block instead of half of one. */
 function tidy() {
-  const vh = innerHeight, nav = bar();
+  const vh = innerHeight, nav = bar(), y = scrollY;
   for (const s of pages()) {
     if (s.dataset.scenes || s.querySelector('[data-stops]')) continue;
+    s.style.transition = 'none'; // the new height must be there at once, also with the reduced motion rule in app.css
     s.style.paddingBottom = '';
     const blocks = blocksOf(s), end = box(s).bottom - vh;
     if (!blocks.length) continue;
     const last = Math.max(...blocks.map((b) => b.bottom));
     if (last - blocks[0].top <= vh - nav - AIR || blocks.some((b) => b.bottom - b.top > vh - nav)) continue;
-    const at = blocks.map((b) => b.top - nav - AIR).find((p) => p >= last + AIR - vh), more = at - end;
+    const at = blocks.map((b) => startOf(blocks, b, nav)).find((p) => p >= last + AIR - vh), more = at - end;
     if (more > 0 && more < vh * 0.5) s.style.paddingBottom = `${parseFloat(getComputedStyle(s).paddingBottom) + more}px`;
   }
+  // taking the space away and putting it back can make the browser move the page: stay where we were
+  if (Math.abs(scrollY - y) > 0.5) scrollTo({ top: y, behavior: 'instant' });
 }
 
 export function pageStops() {
@@ -108,7 +122,7 @@ export function steps({ scene = 1000, onLayout = () => {} } = {}) {
     raf = requestAnimationFrame(tick);
   }
 
-  go = (el) => move(nearest(box(el).top - bar() - AIR));
+  go = (el) => requestAnimationFrame(() => { tidy(); move(nearest(box(el).top - bar() - AIR)); });
 
   on('wheel', (e) => {
     if (e.ctrlKey || document.fullscreenElement || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -182,7 +196,11 @@ export function steps({ scene = 1000, onLayout = () => {} } = {}) {
   const lay = () => { tidy(); onLayout(); };
   on('resize', () => { lay(); settle(); });
   lay();
-  document.fonts.ready.then(lay);
+  // text that gets its font late, an opened answer or a started game changes the height of a section
+  let soon;
+  const again = () => { clearTimeout(soon); soon = setTimeout(() => (raf ? again() : lay()), 60); };
+  const sizes = new ResizeObserver(again);
+  pages().forEach((s) => sizes.observe(s));
 
-  return () => { off.abort(); cancelAnimationFrame(raf); clearTimeout(idle); go = null; };
+  return () => { off.abort(); sizes.disconnect(); clearTimeout(soon); cancelAnimationFrame(raf); clearTimeout(idle); go = null; };
 }

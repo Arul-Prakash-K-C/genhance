@@ -29,8 +29,8 @@
 <div data-page class="grid min-h-svh grid-rows-[1fr_auto]">
 <section id="enquire" class="relative isolate content-center overflow-hidden bg-orange text-deep">
   <div class="absolute inset-0 -z-10 text-[#f0681b]"><Wall value={wall} rods={4} class="size-full" /></div>
-  <div class="wrap pt-28 pb-12">
-    <h2 class="big text-[clamp(3.6rem,11vw,10.5rem)] text-white">{showForm ? 'Write to us' : 'Come and try'}</h2>
+  <div class="wrap pt-28 pb-12 max-sm:pt-24 max-sm:pb-8 short:pt-20! short:pb-5!">
+    <h2 class="big text-[clamp(3.6rem,11vw,10.5rem)] short:text-[4rem]! text-white">{showForm ? 'Write to us' : 'Come and try'}</h2>
     {#if showForm}
       <!-- a fill-in-the-blanks line, like a page of a workbook -->
       <form class="mt-8 max-w-[62rem]" onsubmit={send}>
@@ -43,7 +43,7 @@
         <p class="mt-3 min-h-7 text-xl font-bold" role="status">{said}</p>
       </form>
     {:else if !calls.length}
-      <a href="#play" class="btn btn-navy mt-8 text-2xl!">Play Bead Rush</a>
+      <a href="#play" class="btn btn-navy mt-8 short:mt-4! text-2xl!">Play Bead Rush</a>
     {/if}
     {#if calls.length}<div class="mt-6 flex flex-wrap gap-2">{#each calls as [href, name]}<a {href} class="btn btn-white">{name}</a>{/each}</div>{/if}
     {#if contact.address || contact.hours}<p class="mt-8 text-2xl leading-snug font-semibold">{contact.address}{#if contact.address && contact.hours}<br />{/if}{contact.hours}</p>{/if}
@@ -51,9 +51,9 @@
 </section>
 
 <footer class="bg-navy text-white">
-  <div class="wrap pt-10 pb-8">
-    <p class="big text-[clamp(2.1rem,6.1vw,5.8rem)] text-gold">Small beads, big confidence!</p>
-    <div class="mt-8 flex flex-wrap items-end justify-between gap-8">
+  <div class="wrap pt-10 pb-8 max-sm:pt-7 max-sm:pb-6 short:pt-5! short:pb-4!">
+    <p class="big text-[clamp(1.9rem,6.1vw,5.8rem)] short:text-[2.2rem]! text-gold">Small beads, big confidence!</p>
+    <div class="mt-8 max-sm:mt-6 short:mt-4! flex flex-wrap items-end justify-between gap-8 max-sm:gap-5 short:flex-nowrap!">
       <Logo />
       <p class="max-w-[38rem] leading-snug text-mist">
         Tamil film voice: <a class="underline underline-offset-2 hover:text-white" href="https://huggingface.co/tinisoft/piper-ta_IN-rasa_male-medium">Piper ta_IN “Rasa Male” by tinisoft</a> (pitch changed), trained on the AI4Bharat Rasa dataset, CC BY 4.0. Stock video and music: Mixkit.

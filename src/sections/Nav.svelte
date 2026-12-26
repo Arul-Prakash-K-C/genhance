@@ -17,13 +17,13 @@
     <div class="hidden gap-5 xl:gap-7 text-lg font-semibold lg:flex">
       {#each links as [href, name]}<a {href} class="py-2 decoration-gold decoration-4 underline-offset-8 hover:underline">{name}</a>{/each}
     </div>
-    <a href={canEnquire ? '#enquire' : '#play'} class="btn btn-gold min-h-11! px-6! text-lg! sm:px-8!">{canEnquire ? 'Enquire' : 'Play'}</a>
+    <a href={canEnquire ? '#enquire' : '#play'} class="btn btn-gold min-h-11! px-6! max-[374px]:px-5! text-lg! sm:px-8!">{canEnquire ? 'Enquire' : 'Play'}</a>
     <button class="-mr-2 grid size-11 shrink-0 place-items-center lg:hidden" aria-expanded={open} aria-controls="menu" aria-label="Menu" onclick={() => (open = !open)}>
       <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d={open ? 'M5 5L19 19M19 5L5 19' : 'M3 7H21M3 17H21'} /></svg>
     </button>
   </nav>
   {#if open}
-    <div id="menu" class="wrap grid pb-8 lg:hidden">
+    <div id="menu" class="wrap grid max-h-[calc(100svh-4.75rem)] overflow-y-auto pb-8 short:grid-flow-col short:grid-rows-4 short:pb-5! lg:hidden">
       {#each links as [href, name]}<a {href} class="big py-2 text-5xl" onclick={() => (open = false)}>{name}</a>{/each}
     </div>
   {/if}

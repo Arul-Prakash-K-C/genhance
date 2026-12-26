@@ -1,0 +1,27 @@
+{
+  "name": "genhance-academy-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test src/lib/soroban.test.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource-variable/anek-tamil": "^5.3.1",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "svelte": "^5.63.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  }
+}

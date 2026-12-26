@@ -1,0 +1,89 @@
+<script>
+  import { onMount } from 'svelte';
+  import Wall from '../lib/Wall.svelte';
+  import { Abacus3D } from '../lib/abacus3d.js';
+  import { canEnquire } from '../lib/site.js';
+  import { ScrollTrigger } from '../lib/motion.js';
+
+  // The opening: an abacus to play with, and a wall of giant beads behind it that always shows the same number.
+  // Scrolling floods the stage with a new ink each time, through a hole the shape of a bead.
+  const START = 12345; // one bead more on every rod, like the logo
+  const scenes = [
+    { value: START, ink: 'var(--color-orange)', wall: '#f0681b', paint: { frame: '#0b2545', bead: '#fff3ea', mark: '#ffc02e' } },
+    { value: 50505, ink: 'var(--color-gold)', wall: '#f9b13a', paint: { frame: '#0b2545', bead: '#e55300', mark: '#fff6ee' }, word: 'Touch', text: 'Children slide real beads. A number stops being a mark on paper and becomes something they can hold.' },
+    { value: 97531, ink: 'var(--color-peach)', wall: '#fbd8c4', paint: { frame: '#0b2545', bead: '#e55300', mark: '#f79a00' }, word: 'See', text: 'Every number has its own shape on the abacus. With practice they read the beads at a glance, without counting.' },
+    { value: 97531, ink: 'var(--color-navy)', wall: '#12315a', paint: { frame: '#5b7aa6', bead: '#ff8a4a', mark: '#ffc02e' }, word: 'Think', text: 'The abacus goes away and the picture stays. They move the beads in their head and say the answer.', ghost: 1 }
+  ];
+  const hole = (s) => `polygon(${[[-50, 0], [-12, -50], [12, -50], [50, 0], [12, 50], [-12, 50]].map(([x, y]) => `${50 + x * s}% ${50 + y * s}%`).join(',')})`;
+
+  let section, canvas, abacus;
+  let step = $state(0), value = $state(START), failed = $state(false);
+
+  function place(turn = 0) {
+    if (!abacus) return;
+    const wide = innerWidth >= 900, ghost = scenes[step].ghost ?? 0;
+    if (!step) abacus.pose(wide ? { x: 0.2, y: 0.075, width: 0.5, height: 0.56, rx: 0.14, ry: -0.3, ghost } : { x: 0, y: 0.215, width: 0.86, height: 0.36, rx: 0.12, ry: -0.18, ghost });
+    else abacus.pose({ ...(wide ? { x: 0.2, y: -0.12, width: 0.5, height: 0.6 } : { x: 0, y: 0.215, width: 0.86, height: 0.36 }), rx: 0.12, ry: 0.4 - turn * 0.75, ghost });
+  }
+
+  function go(n) {
+    if (n === step) return;
+    step = n;
+    value = scenes[n].value;
+    abacus?.set(value);
+    abacus?.paint(scenes[n].paint);
+  }
+
+  onMount(() => {
+    try {
+      abacus = new Abacus3D(canvas, { rods: 5, value: START, colours: scenes[0].paint, onChange: (v) => { value = v; } });
+    } catch { failed = true; }
+    place();
+    const scroll = ScrollTrigger.create({
+      trigger: section, start: 'top top', end: 'bottom bottom',
+      onUpdate: ({ progress: p }) => { go(Math.round(p * 3)); place(p); }
+    });
+    const size = () => place(scroll.progress);
+    addEventListener('resize', size);
+    return () => { scroll.kill(); removeEventListener('resize', size); abacus?.destroy(); };
+  });
+</script>
+
+<section id="top" data-scenes={scenes.length} bind:this={section} class="relative h-[420vh] bg-orange">
+  <div class="sticky top-0 h-svh overflow-hidden">
+    {#each scenes as s, i}
+      {#if i}<div class="absolute inset-0 transition-[clip-path] duration-900 ease-bead" style="background:{s.ink}; clip-path:{hole(step >= i ? 2 : 0)}"></div>{/if}
+    {/each}
+    <div class="absolute inset-0 transition-colors duration-700" style="color:{scenes[step].wall}"><Wall {value} class="size-full" /></div>
+
+    {#each scenes as s, i}
+      {#if s.word}
+        <p class={['big pointer-events-none absolute bottom-[21svh] left-[clamp(1.25rem,4.5vw,4rem)] text-[45vw] leading-[0.8]! transition-[translate,opacity] duration-700 ease-bead min-[900px]:top-28 min-[900px]:bottom-auto min-[900px]:text-[min(34vw,68svh)]', i === 3 ? 'text-gold' : 'text-deep', step !== i && 'invisible translate-y-16 opacity-0']} aria-hidden="true">{s.word}</p>
+      {/if}
+    {/each}
+
+    <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
+    <canvas bind:this={canvas} class="absolute inset-0 size-full touch-pan-y" role="img" aria-label="Abacus with sliding beads, showing {value}"></canvas>
+
+    <div class={['wrap pointer-events-none absolute inset-0 text-deep transition-opacity duration-300 max-[899px]:flex max-[899px]:flex-col max-[899px]:justify-end max-[899px]:pb-5', step && 'invisible opacity-0']}>
+      <h1 class="big">
+        <span class="block text-[7vw] leading-none min-[900px]:pt-[17svh] min-[900px]:text-[3.4vw]">Small beads.</span>
+        <span class="block text-[24vw] text-white min-[900px]:absolute min-[900px]:bottom-[4.5svh] min-[900px]:left-[clamp(1.25rem,4.2vw,3.8rem)] min-[900px]:text-[min(16.6vw,33svh)] min-[900px]:whitespace-nowrap">Big confidence.</span>
+      </h1>
+      <div class="mt-3 min-[900px]:mt-4 min-[900px]:max-w-[25rem]">
+        <p class="text-xl leading-snug font-semibold min-[900px]:text-2xl">GenHance Academy teaches abacus and mental maths. Children start with beads they can touch and learn to work out sums in the mind.</p>
+        <div class="pointer-events-auto mt-4 flex w-fit flex-wrap gap-2">
+          {#if canEnquire}<a href="#enquire" class="btn btn-navy">Ask about classes</a>{/if}
+          <a href="#play" class={['btn', canEnquire ? 'btn-white' : 'btn-navy']}>Play</a>
+        </div>
+        {#if !failed}<p class="mt-3 text-lg font-semibold">The beads show <b class="tabular-nums">{value.toLocaleString('en-IN')}</b>. Tap one.</p>{/if}
+      </div>
+    </div>
+
+    {#each scenes as s, i}
+      {#if s.word}
+        <p class={['pointer-events-none absolute bottom-[4svh] left-[clamp(1.25rem,4.5vw,4rem)] max-w-[min(25rem,85vw)] text-xl leading-snug font-semibold transition-opacity duration-300 min-[900px]:bottom-[9svh] min-[900px]:text-2xl', i === 3 ? 'text-white' : 'text-deep', step === i ? 'delay-300' : 'invisible opacity-0']}><span class="sr-only">{s.word}. </span>{s.text}</p>
+      {/if}
+    {/each}
+  </div>
+</section>

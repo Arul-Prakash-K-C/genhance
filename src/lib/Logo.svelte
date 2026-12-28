@@ -13,6 +13,6 @@
   </svg>
   <span class="font-logo leading-none">
     <span class="block text-[1.45rem] font-extrabold tracking-[-0.03em]">GenHance</span>
-    <span class="mt-1 block text-[0.62rem] font-bold tracking-[0.5em] text-peach">ACADEMY</span>
+    <span class="mt-1 block text-[0.62rem] font-bold whitespace-nowrap tracking-[0.171em] text-peach">ABACUS ACADEMY</span>
   </span>
 </span>

@@ -9,7 +9,7 @@ PROMO, OUT = HERE.parent / "genhance-academy-promo", HERE / "public" / "media"
 FF, FADE = sys.argv[1], 0.3
 PARTS = [(0, 23.3), (29.35, 48.9), (58.2, 77)]  # seconds of the promo that stay
 HOLD = 48.3  # the picture of part 2 stops here (the books fade in after it), its sound goes on
-FILMS = {"en": "GenHance Academy Promo", "ta": "GenHance Academy Promo - Tamil"}
+FILMS = {"en": "GenHance Abacus Academy Promo", "ta": "GenHance Abacus Academy Promo - Tamil"}
 
 shift, at = [], 0
 for a, b in PARTS:

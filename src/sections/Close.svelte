@@ -15,7 +15,7 @@
   function send(e) {
     e.preventDefault();
     if (!canWrite) { said = 'Not connected yet. Add your WhatsApp number or email in src/lib/site.js.'; return; }
-    const text = [`Hello GenHance Academy, I am ${parent.trim()}.`, `My child is ${age} years old and I would like to know about classes.`, note.trim()].filter(Boolean).join('\n');
+    const text = [`Hello GenHance Abacus Academy, I am ${parent.trim()}.`, `My child is ${age} years old and I would like to know about classes.`, note.trim()].filter(Boolean).join('\n');
     if (contact.whatsapp) {
       window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       said = 'WhatsApp is opening with your message. Press send there.';

@@ -13,7 +13,7 @@
 
 <header class="fixed inset-x-0 top-0 z-50 bg-navy text-white">
   <nav class="wrap flex h-16 items-center gap-3 sm:gap-7" aria-label="Main">
-    <a href="#top" class="mr-auto" aria-label="GenHance Academy, back to the top"><Logo /></a>
+    <a href="#top" class="mr-auto" aria-label="GenHance Abacus Academy, back to the top"><Logo /></a>
     <div class="hidden gap-5 xl:gap-7 text-lg font-semibold lg:flex">
       {#each links as [href, name]}<a {href} class="py-2 decoration-gold decoration-4 underline-offset-8 hover:underline">{name}</a>{/each}
     </div>

@@ -75,7 +75,7 @@
         <span class="block text-[min(24vw,11.5svh)] text-white wide:absolute wide:bottom-[4.5svh] wide:left-[clamp(1.25rem,4.2vw,3.8rem)] wide:text-[min(16.6vw,33svh)] short:text-[min(14vw,26svh)]! wide:whitespace-nowrap">Big confidence.</span>
       </h1>
       <div class="mt-3 wide:mt-4 wide:max-w-[25rem] short:mt-2! short:max-w-[40vw]!">
-        <p class="text-xl leading-snug font-semibold wide:text-2xl short:text-lg!">GenHance Academy teaches abacus and mental maths. Children start with beads they can touch and learn to work out sums in the mind.</p>
+        <p class="text-xl leading-snug font-semibold wide:text-2xl short:text-lg!">GenHance Abacus Academy teaches abacus and mental maths. Children start with beads they can touch and learn to work out sums in the mind.</p>
         <div class="pointer-events-auto mt-4 short:mt-2! flex w-fit flex-wrap gap-2">
           {#if canEnquire}<a href="#enquire" class="btn btn-navy">Ask about classes</a>{/if}
           <a href="#play" class={['btn', canEnquire ? 'btn-white' : 'btn-navy']}>Play</a>

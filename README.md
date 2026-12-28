@@ -1,4 +1,4 @@
-# GenHance Academy website, giant abacus design
+# GenHance Abacus Academy website, giant abacus design
 
 The earlier navy design is in `../genhance-academy-site-classic`.
 

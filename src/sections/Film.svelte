@@ -17,7 +17,7 @@
       {#key lang}
         <!-- svelte-ignore a11y_media_has_caption (captions are in the track below) -->
         <video bind:this={video} class="size-full" src="./media/film-{lang}.mp4" poster="./media/film.webp" controls playsinline>
-          <track kind="captions" src="./media/film-{lang}.vtt" srclang={lang} label={lang === 'en' ? 'English' : 'தமிழ்'} />
+          <track kind="captions" src="./media/film-{lang}.vtt" srclang="en" label="English" />
         </video>
       {/key}
     {:else}

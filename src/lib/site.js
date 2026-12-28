@@ -3,9 +3,9 @@
 // Fill in WhatsApp or email to show the enquiry form, and phone to show a call button. Empty ones stay hidden.
 export const contact = {
   whatsapp: '', // country code and number, digits only, e.g. '919812345678'
-  phone: '',    // e.g. '+91 98123 45678'
+  phone: '+91 87543 51919', // e.g. '+91 98123 45678'
   email: '',
-  address: '',  // e.g. '12 Main Road, Chennai'
+  address: 'Gorimedu, Salem - 8', // e.g. '12 Main Road, Chennai'
   hours: ''     // e.g. 'Monday to Saturday, 4 pm to 8 pm'
 };
 export const canWrite = Boolean(contact.whatsapp || contact.email);

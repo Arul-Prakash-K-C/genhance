@@ -34,8 +34,9 @@ def clock(t): return f"{int(t // 3600):02}:{int(t // 60 % 60):02}:{t % 60:06.3f}
 
 def captions(name, lang):
     out = ["WEBVTT\n"]
-    for block in re.split(r"\n\s*\n", (PROMO / f"{name}.srt").read_text("utf-8-sig").strip()):
-        _, when, *text = block.splitlines()
+    cues = lambda n: re.split(r"\n\s*\n", (PROMO / f"{n}.srt").read_text("utf-8-sig").strip())
+    for block, english in zip(cues(name), cues(FILMS["en"])):   # both films have English captions
+        when, text = block.splitlines()[1], english.splitlines()[2:]
         t0, t1 = (sum(float(x) * k for x, k in zip(t.strip().replace(",", ".").split(":"), (3600, 60, 1))) for t in when.split("-->"))
         for (a, b), s in zip(PARTS, shift):
             if a <= t0 and t1 <= b:

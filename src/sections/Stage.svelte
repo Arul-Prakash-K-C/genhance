@@ -3,6 +3,7 @@
   import Wall from '../lib/Wall.svelte';
   import { Abacus3D } from '../lib/abacus3d.js';
   import { canEnquire } from '../lib/site.js';
+  import { t } from '../lib/lang.svelte.js';
   import { ScrollTrigger } from '../lib/motion.js';
 
   // The opening: an abacus to play with, and a wall of giant beads behind it that always shows the same number.
@@ -62,31 +63,31 @@
 
     {#each scenes as s, i}
       {#if s.word}
-        <p class={['big pointer-events-none absolute bottom-[max(21svh,4svh+7.5rem)] left-[clamp(1.25rem,4.5vw,4rem)] text-[45vw] leading-[0.8]! transition-[translate,opacity] duration-700 ease-bead wide:top-28 wide:bottom-auto wide:text-[min(34vw,68svh)] short:top-20! short:text-[min(34vw,58svh)]!', i === 3 ? 'text-gold' : 'text-deep', step !== i && 'invisible translate-y-16 opacity-0']} aria-hidden="true">{s.word}</p>
+        <p class={['big pointer-events-none absolute bottom-[max(21svh,4svh+7.5rem)] left-[clamp(1.25rem,4.5vw,4rem)] text-[45vw] leading-[0.8]! transition-[translate,opacity] duration-700 ease-bead wide:top-28 wide:bottom-auto wide:text-[min(34vw,68svh)] short:top-20! short:text-[min(34vw,58svh)]!', i === 3 ? 'text-gold' : 'text-deep', step !== i && 'invisible translate-y-16 opacity-0']} aria-hidden="true">{t(s.word)}</p>
       {/if}
     {/each}
 
     <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
-    <canvas bind:this={canvas} class="absolute inset-0 size-full touch-pan-y" role="img" aria-label="Abacus with sliding beads, showing {value}"></canvas>
+    <canvas bind:this={canvas} class="absolute inset-0 size-full touch-pan-y" role="img" aria-label={t('Abacus with sliding beads, showing {n}', { n: value })}></canvas>
 
     <div class={['wrap pointer-events-none absolute inset-0 text-deep transition-opacity duration-300 tall:flex tall:flex-col tall:justify-end tall:pb-5', step && 'invisible opacity-0']}>
       <h1 bind:this={title} class="big">
-        <span class="block text-[7vw] leading-none wide:pt-[17svh] short:pt-[5.6rem]! wide:text-[3.4vw]">Small beads.</span>
-        <span class="block text-[min(24vw,11.5svh)] text-white wide:absolute wide:bottom-[4.5svh] wide:left-[clamp(1.25rem,4.2vw,3.8rem)] wide:text-[min(16.6vw,33svh)] short:text-[min(14vw,26svh)]! wide:whitespace-nowrap">Big confidence.</span>
+        <span class="block text-[7vw] leading-none wide:pt-[17svh] short:pt-[5.6rem]! wide:text-[3.4vw]">{t('Small beads.')}</span>
+        <span class="block text-[min(24vw,11.5svh)] text-white wide:absolute wide:bottom-[4.5svh] wide:left-[clamp(1.25rem,4.2vw,3.8rem)] wide:text-[min(16.6vw,33svh)] short:text-[min(14vw,26svh)]! wide:whitespace-nowrap">{t('Big confidence.')}</span>
       </h1>
-      <div class="mt-3 wide:mt-4 wide:max-w-[25rem] short:mt-2! short:max-w-[40vw]!">
-        <p class="text-xl leading-snug font-semibold wide:text-2xl short:text-lg!">GenHance Abacus Academy teaches abacus and mental maths. Children start with beads they can touch and learn to work out sums in the mind.</p>
+      <div class="intro mt-3 wide:mt-4 wide:max-w-[25rem] short:mt-2! short:max-w-[40vw]!">
+        <p class="text-xl leading-snug font-semibold wide:text-2xl short:text-lg!">{t('GenHance Abacus Academy teaches abacus and mental maths. Children start with beads they can touch and learn to work out sums in the mind.')}</p>
         <div class="pointer-events-auto mt-4 short:mt-2! flex w-fit flex-wrap gap-2">
-          {#if canEnquire}<a href="#enquire" class="btn btn-navy">Ask about classes</a>{/if}
-          <a href="#play" class={['btn', canEnquire ? 'btn-white' : 'btn-navy']}>Play</a>
+          {#if canEnquire}<a href="#enquire" class="btn btn-navy">{t('Ask about classes')}</a>{/if}
+          <a href="#play" class={['btn', canEnquire ? 'btn-white' : 'btn-navy']}>{t('Play')}</a>
         </div>
-        {#if !failed}<p class="mt-3 text-lg font-semibold short:hidden">The beads show <b class="tabular-nums">{value.toLocaleString('en-IN')}</b>. Tap one.</p>{/if}
+        {#if !failed}<p class="tip mt-3 text-lg font-semibold short:hidden">{t('The beads show')} <b class="tabular-nums">{value.toLocaleString('en-IN')}</b>. {t('Tap one.')}</p>{/if}
       </div>
     </div>
 
     {#each scenes as s, i}
       {#if s.word}
-        <p class={['pointer-events-none absolute bottom-[4svh] left-[clamp(1.25rem,4.5vw,4rem)] max-w-[min(25rem,85vw)] short:max-w-[38vw]! text-xl leading-snug font-semibold transition-opacity duration-300 wide:bottom-[9svh] wide:text-2xl short:bottom-[6svh]! short:text-lg!', i === 3 ? 'text-white' : 'text-deep', step === i ? 'delay-300' : 'invisible opacity-0']}><span class="sr-only">{s.word}. </span>{s.text}</p>
+        <p class={['pointer-events-none absolute bottom-[4svh] left-[clamp(1.25rem,4.5vw,4rem)] max-w-[min(25rem,85vw)] short:max-w-[38vw]! text-xl leading-snug font-semibold transition-opacity duration-300 wide:bottom-[9svh] wide:text-2xl short:bottom-[6svh]! short:text-lg!', i === 3 ? 'text-white' : 'text-deep', step === i ? 'delay-300' : 'invisible opacity-0']}><span class="sr-only">{t(s.word)}. </span>{t(s.text)}</p>
       {/if}
     {/each}
   </div>

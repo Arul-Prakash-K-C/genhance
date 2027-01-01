@@ -1,19 +1,16 @@
 // Everything about the academy that may change is in this file.
 
-// Fill in WhatsApp or email to show the enquiry form, and phone to show a call button. Empty ones stay hidden.
+// The enquiry form sends its messages to `email`. `phone` shows a call button. Empty ones stay hidden.
 export const contact = {
-  whatsapp: '', // country code and number, digits only, e.g. '919812345678'
   phone: '+91 87543 51919', // e.g. '+91 98123 45678'
-  email: '',
+  email: 'genhanceacademy@gmail.com',
   address: 'Gorimedu, Salem - 8', // e.g. '12 Main Road, Chennai'
   hours: ''     // e.g. 'Monday to Saturday, 4 pm to 8 pm'
 };
-export const canWrite = Boolean(contact.whatsapp || contact.email);
-// While you work on the site (npm run dev) the form always shows, so you can see how it looks.
-export const showForm = canWrite || import.meta.env.DEV;
+export const showForm = Boolean(contact.email);
 export const canEnquire = showForm || Boolean(contact.phone);
 
-// Our story, in three parts. Change the words here.
+// Our story, in three parts. If you change an English text here, change it in tamil.js too.
 export const story = [
   { name: 'It begins with “I can’t”', text: 'Many children decide early that maths is not for them. They count on their fingers, lose their place and stop putting a hand up. We wanted a place where that could change.' },
   { name: 'Then a bead moves', text: 'On an abacus a number is something to hold. The child slides a bead, sees the answer and knows it is right. One small sum becomes two, and the next one is less frightening.' },

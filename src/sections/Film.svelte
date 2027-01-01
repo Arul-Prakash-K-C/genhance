@@ -1,5 +1,6 @@
 <script>
   import { tick } from 'svelte';
+  import { t } from '../lib/lang.svelte.js';
   let lang = $state('en'), playing = $state(false), video = $state();
   async function play(l) {
     lang = l;
@@ -11,7 +12,7 @@
 </script>
 
 <section id="film" class="bg-deep pt-19 text-white">
-  <h2 class="sr-only">Our film</h2>
+  <h2 class="sr-only">{t('Our film')}</h2>
   <div data-block class={['relative mx-auto max-h-[calc(100svh-4.75rem)] w-full overflow-hidden sm:aspect-video', playing ? 'aspect-video' : 'aspect-3/4']}>
     {#if playing}
       {#key lang}
@@ -21,7 +22,7 @@
         </video>
       {/key}
     {:else}
-      <img src="./media/film.webp" alt="Wooden beads of an abacus, close up" width="1280" height="720" loading="lazy" class="size-full object-cover" />
+      <img src="./media/film.webp" alt={t('Wooden beads of an abacus, close up')} width="1280" height="720" loading="lazy" class="size-full object-cover" />
       <!-- two beads on one rod, to pick the language -->
       <div class="absolute inset-x-0 bottom-[9%] flex flex-wrap items-center justify-center gap-3 sm:flex-nowrap sm:gap-0">
         <span class="absolute inset-x-0 top-1/2 hidden h-2 -translate-y-1/2 bg-peach sm:block" aria-hidden="true"></span>

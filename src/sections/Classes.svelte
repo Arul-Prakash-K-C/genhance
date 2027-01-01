@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import Wall from '../lib/Wall.svelte';
   import { classParts } from '../lib/site.js';
+  import { t } from '../lib/lang.svelte.js';
   import { calm } from '../lib/motion.js';
 
   // A page of a school maths notebook: squared paper, a red margin, and four things to look at.
@@ -13,15 +14,15 @@
   }
   onMount(() => {
     if (calm) return;
-    const t = setInterval(() => { if (!document.hidden) work = 100 + Math.floor(Math.random() * 900); }, 2600);
-    return () => clearInterval(t);
+    const timer = setInterval(() => { if (!document.hidden) work = 100 + Math.floor(Math.random() * 900); }, 2600);
+    return () => clearInterval(timer);
   });
   const said = ['forty-two', 'seventeen', 'eighty', 'five'];
 </script>
 
 <section id="classes" class="paper pt-24 pb-8 short:pt-20! text-deep">
   <div class="inner">
-    <h2 class="big text-[clamp(3.6rem,min(11vw,17svh),10.5rem)] short:text-[3.4rem]!">In class</h2>
+    <h2 class="big text-[clamp(3.6rem,min(11vw,17svh),10.5rem)] short:text-[3.4rem]!">{t('In class')}</h2>
 
     <div class="mt-8 short:mt-3! short:grid-cols-4! short:gap-x-6! grid gap-x-16 gap-y-16 md:grid-cols-2 lg:grid-cols-4 lg:gap-x-9">
       {#each classParts as c, i}
@@ -30,14 +31,14 @@
             {#if i === 0}
               <Wall value={work} rods={3} frame mark="var(--color-gold)" class="h-full bg-white text-orange" />
             {:else if i === 1}
-              <button class="relative grid h-full w-64 short:w-full! place-items-center border-[6px] border-navy bg-gold sm:w-80 lg:w-full lg:max-w-72" onclick={flip} aria-label={shown ? `The card showed ${card}. Next card` : 'Flash card with beads. Tap to see its number'}>
+              <button class="relative grid h-full w-64 short:w-full! place-items-center border-[6px] border-navy bg-gold sm:w-80 lg:w-full lg:max-w-72" onclick={flip} aria-label={shown ? t('The card showed {n}. Next card', { n: card }) : t('Flash card with beads. Tap to see its number')}>
                 {#if shown}<span class="big text-[9rem] short:text-[4.5rem]! sm:text-[12rem] lg:text-[17svh]">{card}</span>
                 {:else}<Wall value={card} rods={2} class="h-[74%] text-navy" />{/if}
-                <span class="absolute bottom-1.5 text-base font-bold whitespace-nowrap short:bottom-0.5! short:text-sm!">{shown ? 'Next card' : 'Which number? Tap'}</span>
+                <span class="absolute bottom-1.5 text-base font-bold whitespace-nowrap short:bottom-0.5! short:text-sm!">{shown ? t('Next card') : t('Which number? Tap')}</span>
               </button>
             {:else if i === 2}
               <p class="w-full max-w-md text-[clamp(2.4rem,min(4.2vw,6.4svh),3.7rem)] short:text-[6svh]! text-rust" aria-hidden="true">
-                {#each said as w, k}<span class="big block leading-[1.05]!" style="margin-left:{k * 1.6}rem">{w}{k < 3 ? ',' : ''}</span>{/each}
+                {#each said as w, k}<span class="big block leading-[1.05]!" style="margin-left:{k * 1.6}rem">{t(w)}{k < 3 ? ',' : ''}</span>{/each}
               </p>
             {:else}
               <svg viewBox="0 0 200 224" class="h-full" aria-hidden="true">
@@ -47,13 +48,13 @@
               </svg>
             {/if}
           </div>
-          <h3 class="big mt-5 text-[clamp(2.4rem,3.6vw,3.6rem)] short:mt-3! short:text-[2rem]!">{c.name}</h3>
-          <p class="mt-1 max-w-[25rem] short:text-lg! text-xl leading-snug font-medium">{c.text}</p>
+          <h3 class="big mt-5 text-[clamp(2.4rem,3.6vw,3.6rem)] short:mt-3! short:text-[2rem]!">{t(c.name)}</h3>
+          <p class="mt-1 max-w-[25rem] short:text-lg! text-xl leading-snug font-medium">{t(c.text)}</p>
         </div>
       {/each}
     </div>
 
-    <p class="mt-14 tiny:mt-6! tiny:text-xl! short:mt-5! short:max-w-none! short:text-lg! max-w-[36rem] text-2xl lg:mt-8 lg:max-w-[62rem] lg:text-xl leading-snug font-semibold">Students work through our own books and practise at home. There is a test at the end of each level, and a certificate for finishing it.</p>
+    <p class="mt-14 tiny:mt-6! tiny:text-xl! short:mt-5! short:max-w-none! short:text-lg! max-w-[36rem] text-2xl lg:mt-8 lg:max-w-[62rem] lg:text-xl leading-snug font-semibold">{t('Students work through our own books and practise at home. There is a test at the end of each level, and a certificate for finishing it.')}</p>
   </div>
 </section>
 

@@ -88,7 +88,7 @@
 @utility btn-navy { --btn: var(--color-navy); color: #fff; }
 @utility btn-white { --btn: #fff; color: var(--color-navy); }
 
-html[lang='ta'] .big { letter-spacing: 0; }
+html[lang='ta'] .big:not([lang='en']) { letter-spacing: 0; }
 html[lang='ta'] .links { gap: 1rem; font-size: 0.95rem; white-space: nowrap; }
 /* the Tamil menu needs a wide screen; on smaller ones it is behind the menu button */
 @media (max-width: 1399px) { html[lang='ta'] { .links { display: none; } .burger, #menu { display: grid; } } }

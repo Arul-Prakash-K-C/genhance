@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import Wall from '../lib/Wall.svelte';
   import { Abacus3D } from '../lib/abacus3d.js';
-  import { canEnquire } from '../lib/site.js';
+  import { canEnquire, motto } from '../lib/site.js';
   import { t } from '../lib/lang.svelte.js';
   import { ScrollTrigger } from '../lib/motion.js';
 
@@ -71,9 +71,9 @@
     <canvas bind:this={canvas} class="absolute inset-0 size-full touch-pan-y" role="img" aria-label={t('Abacus with sliding beads, showing {n}', { n: value })}></canvas>
 
     <div class={['wrap pointer-events-none absolute inset-0 text-deep transition-opacity duration-300 tall:flex tall:flex-col tall:justify-end tall:pb-5', step && 'invisible opacity-0']}>
-      <h1 bind:this={title} class="big">
-        <span class="block text-[7vw] leading-none wide:pt-[17svh] short:pt-[5.6rem]! wide:text-[3.4vw]">{t('Small beads.')}</span>
-        <span class="block text-[min(24vw,11.5svh)] text-white wide:absolute wide:bottom-[4.5svh] wide:left-[clamp(1.25rem,4.2vw,3.8rem)] wide:text-[min(16.6vw,33svh)] short:text-[min(14vw,26svh)]! wide:whitespace-nowrap">{t('Big confidence.')}</span>
+      <h1 bind:this={title} lang="en" class="big">
+        <span class="block text-[7vw] leading-none wide:pt-[17svh] short:pt-[5.6rem]! wide:text-[3.4vw]">{motto[0]}</span>
+        <span class="block text-[min(24vw,11.5svh)] text-white wide:absolute wide:bottom-[4.5svh] wide:left-[clamp(1.25rem,4.2vw,3.8rem)] wide:text-[min(16.6vw,33svh)] short:text-[min(14vw,26svh)]! wide:whitespace-nowrap">{motto[1]}</span>
       </h1>
       <div class="intro mt-3 wide:mt-4 wide:max-w-[25rem] short:mt-2! short:max-w-[40vw]!">
         <p class="text-xl leading-snug font-semibold wide:text-2xl short:text-lg!">{t('GenHance Abacus Academy teaches abacus and mental maths. Children start with beads they can touch and learn to work out sums in the mind.')}</p>

@@ -10,6 +10,9 @@ export const contact = {
 export const showForm = Boolean(contact.email);
 export const canEnquire = showForm || Boolean(contact.phone);
 
+// Our motto. It stays in English in both languages.
+export const motto = ['Small beads.', 'Big confidence.'];
+
 // Our story, in three parts. If you change an English text here, change it in tamil.js too.
 export const story = [
   { name: 'It begins with “I can’t”', text: 'Many children decide early that maths is not for them. They count on their fingers, lose their place and stop putting a hand up. We wanted a place where that could change.' },

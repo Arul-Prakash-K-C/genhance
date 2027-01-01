@@ -1,7 +1,7 @@
 <script>
   import Logo from '../lib/Logo.svelte';
   import Wall from '../lib/Wall.svelte';
-  import { contact, showForm } from '../lib/site.js';
+  import { contact, motto, showForm } from '../lib/site.js';
   import { mailLink, phoneOk, sendEnquiry } from '../lib/enquiry.js';
   import { t } from '../lib/lang.svelte.js';
 
@@ -48,7 +48,7 @@
 
 <footer class="bg-navy text-white">
   <div class="wrap pt-10 pb-8 max-sm:pt-7 max-sm:pb-6 short:pt-5! short:pb-4!">
-    <p class="big text-[clamp(1.9rem,6.1vw,5.8rem)] short:text-[2.2rem]! text-gold">{t('Small beads, big confidence!')}</p>
+    <p lang="en" class="big text-[clamp(1.9rem,6.1vw,5.8rem)] short:text-[2.2rem]! text-gold">{motto.join(' ')}</p>
     <div class="mt-8 max-sm:mt-6 short:mt-4! flex flex-wrap items-end justify-between gap-8 max-sm:gap-5 short:flex-nowrap!">
       <Logo />
       <p class="max-w-[38rem] leading-snug text-mist">

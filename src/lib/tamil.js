@@ -17,9 +17,6 @@ export const TAMIL = {
   'GenHance Abacus Academy | Abacus and mental maths for children': 'GenHance Abacus Academy | குழந்தைகளுக்கான அபாகஸ் மற்றும் மனக்கணக்கு',
 
   // opening
-  'Small beads.': 'சின்ன மணிகள்.',
-  'Big confidence.': 'பெரிய நம்பிக்கை.',
-  'Small beads, big confidence!': 'சின்ன மணிகள், பெரிய நம்பிக்கை!',
   'GenHance Abacus Academy teaches abacus and mental maths. Children start with beads they can touch and learn to work out sums in the mind.': 'GenHance Abacus Academy-யில் குழந்தைகள் மணிகளைத் தொட்டுப் பழகி, பிறகு மனதிலேயே கணக்கு போடக் கற்கிறார்கள்.',
   'Abacus and mental maths classes for children.': 'குழந்தைகளுக்கான அபாகஸ் மற்றும் மனக்கணக்கு வகுப்புகள்.',
   'Ask about classes': 'வகுப்பு பற்றி கேட்க',

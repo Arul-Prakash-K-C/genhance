@@ -64,7 +64,7 @@ const pages = () => document.querySelectorAll('main > section, [data-page], foot
 function tidy() {
   const vh = innerHeight, nav = bar(), y = scrollY;
   for (const s of pages()) {
-    if (s.dataset.scenes || s.querySelector('[data-stops]')) continue;
+    if (s.dataset.scenes || s.querySelector('[data-stops]') || s.matches('[data-page]')) continue; // nothing may come after the footer
     s.style.transition = 'none'; // the new height must be there at once, also with the reduced motion rule in app.css
     s.style.paddingBottom = '';
     const blocks = blocksOf(s), end = box(s).bottom - vh;
